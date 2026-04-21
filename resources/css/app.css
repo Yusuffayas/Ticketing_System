@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply font-sans text-sn-body text-sn-text-primary bg-sn-bg-secondary;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer components {
+    /* ─── ServiceNow Card ─────────────────────────── */
+    .sn-card {
+        @apply bg-white rounded-sn shadow-sn-card p-5 transition-shadow duration-200;
+    }
+    .sn-card:hover {
+        @apply shadow-sn-card-hover;
+    }
+
+    /* ─── ServiceNow Table ────────────────────────── */
+    .sn-table {
+        @apply w-full text-left border-collapse;
+    }
+    .sn-table thead th {
+        @apply text-sn-meta font-semibold text-sn-text-secondary uppercase tracking-wider px-4 py-3 border-b-2 border-sn-border bg-sn-bg-secondary sticky top-0;
+    }
+    .sn-table tbody td {
+        @apply px-4 py-3 border-b border-sn-border text-sn-body;
+    }
+    .sn-table tbody tr {
+        @apply transition-colors duration-150;
+    }
+    .sn-table tbody tr:hover {
+        @apply bg-sn-accent-light;
+    }
+
+    /* ─── ServiceNow Badges ───────────────────────── */
+    .sn-badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide;
+    }
+    .sn-badge-open { @apply bg-blue-100 text-blue-800; }
+    .sn-badge-in-progress { @apply bg-orange-100 text-orange-800; }
+    .sn-badge-resolved { @apply bg-green-100 text-green-800; }
+    .sn-badge-closed { @apply bg-gray-100 text-gray-600; }
+    .sn-badge-cancelled { @apply bg-red-100 text-red-700; }
+
+    /* ─── Priority Dots ───────────────────────────── */
+    .sn-priority-dot {
+        @apply inline-block w-2.5 h-2.5 rounded-full mr-1.5;
+    }
+    .sn-priority-low { @apply bg-gray-400; }
+    .sn-priority-medium { @apply bg-yellow-500; }
+    .sn-priority-high { @apply bg-orange-500; }
+    .sn-priority-critical { @apply bg-red-600 animate-pulse-slow; }
+
+    /* ─── Form Fields ─────────────────────────────── */
+    .sn-input {
+        @apply block w-full rounded-md border-sn-border shadow-sm text-sn-body
+               focus:border-sn-primary focus:ring-sn-primary focus:ring-1
+               placeholder-gray-400 transition-colors duration-150;
+    }
+    .sn-label {
+        @apply block text-sn-meta font-semibold text-sn-text-secondary mb-1 uppercase tracking-wider;
+    }
+    .sn-input-error {
+        @apply border-sn-error focus:border-sn-error focus:ring-sn-error;
+    }
+
+    /* ─── Buttons ─────────────────────────────────── */
+    .sn-btn {
+        @apply inline-flex items-center justify-center px-4 py-2 rounded-md text-sm font-semibold
+               transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+               disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .sn-btn-primary {
+        @apply sn-btn bg-sn-primary text-white hover:bg-sn-primary-hover focus:ring-sn-primary shadow-sm;
+    }
+    .sn-btn-secondary {
+        @apply sn-btn bg-white text-sn-text-primary border border-sn-border hover:bg-sn-bg-secondary focus:ring-sn-primary;
+    }
+    .sn-btn-danger {
+        @apply sn-btn bg-sn-error text-white hover:bg-red-700 focus:ring-sn-error;
+    }
+    .sn-btn-success {
+        @apply sn-btn bg-sn-success text-white hover:bg-green-700 focus:ring-sn-success;
+    }
+    .sn-btn-sm {
+        @apply px-3 py-1.5 text-xs;
+    }
+    .sn-btn-icon {
+        @apply p-2 rounded-md hover:bg-gray-100 transition-colors duration-150;
+    }
+
+    /* ─── Sidebar ─────────────────────────────────── */
+    .sn-sidebar-item {
+        @apply flex items-center gap-3 px-4 py-2.5 text-sm text-sn-text-on-dark/80
+               rounded-md mx-2 transition-all duration-150 cursor-pointer;
+    }
+    .sn-sidebar-item:hover {
+        background-color: rgba(255,255,255,0.08);
+    }
+    .sn-sidebar-item.active {
+        @apply bg-sn-sidebar-active text-white font-semibold;
+    }
+
+    /* ─── Chevron Flow (Status Progress) ──────────── */
+    .sn-chevron-flow {
+        @apply flex items-center gap-0;
+    }
+    .sn-chevron {
+        @apply relative px-4 py-2 text-xs font-semibold text-center;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+    }
+    .sn-chevron:first-child {
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+    }
+    .sn-chevron-active {
+        @apply bg-sn-primary text-white;
+    }
+    .sn-chevron-completed {
+        @apply bg-sn-success text-white;
+    }
+    .sn-chevron-pending {
+        @apply bg-gray-200 text-gray-500;
+    }
+
+    /* ─── Toast Notifications ─────────────────────── */
+    .sn-toast {
+        @apply fixed top-4 right-4 z-[9999] min-w-[320px] max-w-md p-4 rounded-sn shadow-sn-dropdown
+               flex items-start gap-3 animate-slide-in;
+    }
+    .sn-toast-success { @apply bg-sn-success-bg border-l-4 border-sn-success; }
+    .sn-toast-warning { @apply bg-sn-warning-bg border-l-4 border-sn-warning; }
+    .sn-toast-error   { @apply bg-sn-error-bg border-l-4 border-sn-error; }
+
+    /* ─── Stat Widget ─────────────────────────────── */
+    .sn-stat-widget {
+        @apply sn-card flex flex-col gap-1;
+    }
+    .sn-stat-value {
+        @apply text-3xl font-bold text-sn-text-primary;
+    }
+    .sn-stat-label {
+        @apply text-sn-meta text-sn-text-secondary uppercase tracking-wider;
+    }
+
+    /* ─── Scrollbar (webkit) ──────────────────────── */
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-300 rounded-full;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-400;
+    }
+}
